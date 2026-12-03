@@ -1,0 +1,19 @@
+# Build outputs and extracted reverse-engineering artifacts
+build/
+build_check/
+work/
+*.apk
+*.idsig
+
+# Signing and logs
+debug.keystore
+*.log
+
+# Local development instructions and research notes
+AGENTS.md
+NOTES.md
+
+# IDE
+.idea/
+*.iml
+.vscode/
