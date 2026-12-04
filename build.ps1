@@ -4,7 +4,7 @@ $SDK = if ($env:ANDROID_SDK) { $env:ANDROID_SDK } else { 'D:\Android\SDK' }
 $BT = Join-Path $SDK 'build-tools\34.0.0'
 $AJ = Join-Path $SDK 'platforms\android-34\android.jar'
 $BUILD = Join-Path $ROOT 'build'
-$OUT = Join-Path $ROOT 'OHealthUnlocker-v1.0.apk'
+$OUT = Join-Path $ROOT 'OHealthUnlocker-v1.1.apk'
 
 $jdk17Bin = $env:JDK17_BIN
 if (-not $jdk17Bin) {

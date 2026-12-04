@@ -109,13 +109,47 @@ public final class Xp {
     /** Hook one exact method. Returns true on success. */
     public static boolean hookMethod(Class<?> cls, String name, Class<?>[] params, MethodHook hook) {
         try {
-            Method m = cls.getDeclaredMethod(name, params);
+            Method m = findMethodExact(cls, name, params);
             sXp.hook(m).intercept(hook);
             return true;
         } catch (Throwable t) {
             log(TAG, "hookMethod failed: " + cls.getName() + "#" + name, t);
             return false;
         }
+    }
+
+    /**
+     * Hook a boolean-returning method to always return {@code true}, logging the first hit.
+     */
+    public static boolean hookTrue(String className, String methodName, Class<?>[] params, final String label) {
+        try {
+            final java.util.concurrent.atomic.AtomicBoolean logged = new java.util.concurrent.atomic.AtomicBoolean();
+            MethodHook hook = new MethodHook() {
+                @Override
+                public Object after(XposedInterface.Chain chain, Object result) {
+                    if (logged.compareAndSet(false, true)) {
+                        log(TAG, label + " -> TRUE (orig=" + result + ")");
+                    }
+                    return Boolean.TRUE;
+                }
+            };
+            boolean ok = hookMethod(findClass(className), methodName, params, hook);
+            log(TAG, "hook " + className + "#" + methodName + ": " + (ok ? "OK" : "FAILED"));
+            return ok;
+        } catch (Throwable t) {
+            log(TAG, "hook " + className + "#" + methodName + ": FAILED", t);
+            return false;
+        }
+    }
+
+    private static Method findMethodExact(Class<?> cls, String name, Class<?>[] params) throws NoSuchMethodException {
+        for (Class<?> c = cls; c != null; c = c.getSuperclass()) {
+            try {
+                return c.getDeclaredMethod(name, params);
+            } catch (NoSuchMethodException ignored) {
+            }
+        }
+        throw new NoSuchMethodException(cls.getName() + "#" + name);
     }
 
     /** Hook every declared method with the given name. Returns the number hooked. */
@@ -183,6 +217,26 @@ public final class Xp {
             return null;
         } catch (Throwable t) {
             log(TAG, "getObjectField failed: " + name, t);
+            return null;
+        }
+    }
+
+    /** Reflective static field read; null when absent. */
+    public static Object getStaticObjectField(String className, String name) {
+        try {
+            Class<?> c = findClass(className);
+            while (c != null) {
+                try {
+                    Field f = c.getDeclaredField(name);
+                    f.setAccessible(true);
+                    return f.get(null);
+                } catch (NoSuchFieldException ignored) {
+                    c = c.getSuperclass();
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            log(TAG, "getStaticObjectField failed: " + className + "#" + name, t);
             return null;
         }
     }
