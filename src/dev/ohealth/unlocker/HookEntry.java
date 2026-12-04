@@ -1,8 +1,12 @@
 package dev.ohealth.unlocker;
 
 import dev.ohealth.unlocker.features.MindAndBodyFeature;
+import dev.ohealth.unlocker.features.MoreSettingsFeature;
+import dev.ohealth.unlocker.features.RecommendRetryFeature;
+import dev.ohealth.unlocker.features.SafetyAndCycleFeature;
 import dev.ohealth.unlocker.features.SunExposureFeature;
 import dev.ohealth.unlocker.features.WellnessOverviewFeature;
+import dev.ohealth.unlocker.features.WorkoutRecommendFeature;
 
 import io.github.libxposed.api.XposedModule;
 import io.github.libxposed.api.XposedModuleInterface.ModuleLoadedParam;
@@ -63,5 +67,9 @@ public class HookEntry extends XposedModule {
         MindAndBodyFeature.install();
         WellnessOverviewFeature.install();
         SunExposureFeature.install(sProcessName);
+        MoreSettingsFeature.install();
+        SafetyAndCycleFeature.install();
+        WorkoutRecommendFeature.install();
+        RecommendRetryFeature.install();
     }
 }

@@ -8,7 +8,7 @@ SDK="${ANDROID_SDK:-$HOME/Android/Sdk}"
 BT="$SDK/build-tools/34.0.0"
 AJAR="$SDK/platforms/android-34/android.jar"
 BUILD="$ROOT/build"
-OUT_APK="$ROOT/OHealthUnlocker-v1.0.apk"
+OUT_APK="$ROOT/OHealthUnlocker-v1.1.apk"
 
 JAVAC="${JAVAC:-javac}"
 JAR="${JAR:-jar}"
